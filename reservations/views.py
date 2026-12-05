@@ -145,9 +145,9 @@ def satin_al(request, koltuk_id):
             rezervasyon.rezervasyon_durumu = 'onaylandi'
             rezervasyon.save()
 
-            # 3. Adım: Redis'teki geçici kilidi sil
-            redis_client.delete(kilit_anahtari)
-
+           # 3. Adım: Veritabanı işlemi gerçekten onaylandığında (commit) Redis kilidini sil
+            transaction.on_commit(lambda: redis_client.delete(kilit_anahtari))
+            
             return Response(
                 {'basari': f'{koltuk.koltuk_no} numaralı koltuk için rezervasyonunuz onaylandı ve biletiniz oluşturuldu.'},
                 status=status.HTTP_200_OK

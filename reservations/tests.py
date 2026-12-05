@@ -100,7 +100,8 @@ class BiletAPITestCase(APITestCase):
         res_rezerve = self.client.post(self.rezerve_url)
         self.assertEqual(res_rezerve.status_code, status.HTTP_201_CREATED)
 
-        res_satin_al = self.client.post(self.satin_al_url)
+        with self.captureOnCommitCallbacks(execute=True):
+            res_satin_al = self.client.post(self.satin_al_url)
         self.assertEqual(res_satin_al.status_code, status.HTTP_200_OK)
 
         # Koltuk artık dolu (False) olmalı ve Redis kilidi temizlenmiş olmalı
